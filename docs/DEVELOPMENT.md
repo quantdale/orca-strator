@@ -1,32 +1,13 @@
 # Orca-Strator Development Protocol
 
-This document defines how Orca-Strator itself is developed across short or long AI coding sessions. A fresh coding-agent session must recover the current roadmap position without relying on prior chat history.
+This document covers packaging, release qualification, endurance/stress harnesses, and the optional continuous goal-mode / OpenSpec workflow. For the primary **Product First, Engineering Second** philosophy and everyday development guidance, read `AGENTS.md`.
 
-## 1. Core development model
+## 1. Development modes
 
-Development is a continuous sequence of focused OpenSpec changes:
-
-```text
-V1 roadmap goal
-    ↓
-active OpenSpec
-    ↓
-coherent implementation slices
-    ↓
-verify → checkpoint → commit → push
-    ↓
-change complete
-    ↓
-fold/archive + update waypoint/roadmap
-    ↓
-create/activate next OpenSpec
-    ↓
-continue implementation
-```
+- **Product discovery & everyday work**: iterate rapidly in an isolated worktree, experience the live desktop/phone UI and controller directly, and refine without upfront OpenSpec ceremony (see `AGENTS.md`).
+- **Tracked OpenSpec / continuous `/goal` campaigns**: when explicitly running a formal spec-tracked or unattended roadmap campaign, work progresses through focused OpenSpec changes (`active OpenSpec → coherent slices → verify/checkpoint → fold/archive → next change`) with `.agent/state.json` as lightweight recovery state.
 
 Under unattended goal mode, an intermediate change or review checkpoint is **not** a stopping condition.
-
-The minimum durable recovery set is `AGENTS.md`, `.agent/state.json`, `docs/ROADMAP.md`, the active OpenSpec, and Git state/history.
 
 ## 2. Startup/continuation contract
 
@@ -80,9 +61,9 @@ purpose; do not reintroduce unanchored directory-name rules that can swallow
 nested production source. Qualification claims that require a buildable tree
 must be re-provable from an origin-only clean worktree.
 
-## 6. OpenSpec lifecycle
+## 6. OpenSpec lifecycle (for tracked / hardening changes)
 
-Significant work uses:
+When using OpenSpec for a tracked spec or hardening change (not required for rapid product exploration or small fixes):
 
 ```text
 openspec/changes/<change-id>/
